@@ -6,7 +6,7 @@ Software jobs in India that ask for three years of experience or less.
 
 On most job sites, “0–3 years” is a filter that somebody filled in by hand, or did not. This list reads the postings themselves. Each job shows the sentence that says how many years the company wants, so you can check it at a glance.
 
-On 1 January 2027 it read 987 software openings in India at 156 companies. 148 asked for three years or less, and 59 did not say.
+On 1 January 2027 it read 987 software openings in India at 156 companies. 151 asked for three years or less, and 38 did not say.
 
 ## What you can do with it
 
