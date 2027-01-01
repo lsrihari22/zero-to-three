@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zero to Three: software jobs in India that ask for three years or less</title>
+    <meta name="description" content="Software jobs in India for 0 to 3 years of experience, read every morning from the companies' own career pages. Each one quotes the line that says how many years they want." />
+    <meta property="og:title" content="Software jobs in India that ask for three years or less" />
+    <meta property="og:description" content="Read every morning from the companies' own career pages, with the line that says how many years they want." />
+    <meta property="og:image" content="https://lsrihari22.github.io/zero-to-three/og.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#e6f0e8" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="New jobs" href="feed.xml" />
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <p class="name">Zero to Three</p>
+      <h1>Software jobs in India that ask for three years or less</h1>
+      <p class="lead" id="lead">Read from the companies’ own career pages. Each one quotes the line that says how many years they want.</p>
+    </header>
+
+    <main>
+      <section class="about" aria-label="About you">
+        <fieldset class="skills">
+          <legend>I work with</legend>
+          <div id="skills"></div>
+        </fieldset>
+      </section>
+
+      <div class="tools">
+        <div class="tabs" role="group" aria-label="Which jobs">
+          <button type="button" data-tab="open" aria-pressed="true">Open <span></span></button>
+          <button type="button" data-tab="new" aria-pressed="false">New <span></span></button>
+          <button type="button" data-tab="applied" aria-pressed="false">Applied <span></span></button>
+          <button type="button" data-tab="hidden" aria-pressed="false">Hidden <span></span></button>
+        </div>
+        <input id="search" type="search" placeholder="Title or company" aria-label="Search by title or company" />
+        <select id="city" aria-label="City"></select>
+        <select id="kind" aria-label="Kind of work"></select>
+        <select id="sort" aria-label="Order">
+          <option value="new">Newest first</option>
+          <option value="match">Most of my skills first</option>
+          <option value="years">Fewest years first</option>
+        </select>
+      </div>
+
+      <div class="ruler">
+        <p class="reading"><label for="years">I have</label> <output id="reading" for="years">2 years</output></p>
+        <div class="scale">
+          <div class="plastic" aria-hidden="true"><i style="left: 12.5%">1</i><i style="left: 25.0%">2</i><i style="left: 37.5%">3</i><i style="left: 50.0%">4</i><i style="left: 62.5%">5</i><i style="left: 75.0%">6</i><i style="left: 87.5%">7</i></div>
+          <input id="years" type="range" min="0" max="8" step="0.5" value="2" />
+        </div>
+      </div>
+
+      <p class="count" id="count" role="status">Loading the list…</p>
+      <ol class="jobs" id="jobs"></ol>
+      <button type="button" class="more" id="more" hidden></button>
+    </main>
+
+    <footer>
+      <p>A small program reads the years, skills and cities out of each posting. It is sometimes wrong, so read the posting before you apply or give up.</p>
+      <p>What you mark as applied or hidden stays in this browser. <button type="button" id="download">Download my applications</button></p>
+      <p><a href="feed.xml">RSS feed</a> · <a href="https://github.com/lsrihari22/zero-to-three">Source code</a> · Is a company missing? <a href="https://x.com/hari_twts">Write to me on X</a>.</p>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

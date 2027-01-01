@@ -1,0 +1,17 @@
+{
+  "name": "zero-to-three",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Software jobs in India that ask for three years of experience or less, read from companies' own career pages.",
+  "license": "MIT",
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "start": "node --experimental-strip-types --no-warnings src/serve.ts",
+    "collect": "node --experimental-strip-types --no-warnings src/collect.ts",
+    "discover": "node discover.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+    "test:browser": "node test/browser.mjs"
+  },
+  "devDependencies": { "playwright-core": "^1.66.1" }
+}
