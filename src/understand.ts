@@ -9,10 +9,12 @@ export interface Ask {
 
 const WORDS: Record<string, number> = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, fifteen: 15 }
 const N = String.raw`(\d{1,2}(?:\.\d)?|${Object.keys(WORDS).join('|')})`
-const YEARS = new RegExp(String.raw`(?<![\d.$₹])${N}\s*(?:\(\d+\)\s*)?(?:\+|plus)?\s*(?:(?:-|–|—|to|or|and)\s*(?:\(\d+\)\s*)?${N}\s*)?(?:\(\d+\)\s*)?(?:\+|plus|or more)?\s*(?:of\s+)?(?:years?|yrs?)\b`, 'gi')
-const ASKS = /experience|mastery|testing|\bexp\b|hands-on|expertise|background|\bwork(ed|ing)?\b|industry|professional|building|develop|engineering|programming|coding|in (a |an )?(software|back|front|full|data|devops|sre|cloud|machine|security|test|qa|support|production|similar|related|the field)/i
-const ABOUT_THEM = /\b(we have|we've|we were|our (company|team|customers|journey|founders|history)|founded|established|ago|(years?|yrs?) old|over (the )?(last|past)|in (the )?(last|past|next)|for (over|more than|nearly) \d|million|billion|vesting|cliff|leave|parental|warranty|every year|per year|a year|years? (in a row|running|to come)|no(t seen any)? innovation|degree program|[345][- ]year (degree|bachelor|course|program)|track record of .{0,20}growth|celebrat|anniversary|bond|tenure|notice|under \d+ years of age|years of age|combined)\b/i
-const EXTRA = /\b(preferred|nice[- ]to[- ]have|bonus|good[- ]to[- ]have|ideally|a plus|desirable|would be great)\b/i
+const YEARS = new RegExp(String.raw`(?<![\d$₹]|\d\.)${N}\s*(?:\(\d+\)\s*)?(?:\+|plus)?\]?\s*(?:(?:-\s*-|-|–|—|~|to|or|and)\s*(?:\(\d+\)\s*)?${N}\s*)?(?:\(\d+\)\s*)?(?:\+|plus|or more)?\s*(?:of\s+)?(?:years?|yrs?)\b`, 'gi')
+const ASKS = /experience|mastery|testing|\bexp\b|hands-on|expertise|background|\bwork(ed|ing)?\b|industry|professional|building|develop|engineering|programming|coding|in (a |an )?(software|back|front|full|data|devops|sre|cloud|machine|security|test|qa|support|production|similar|related|the field)|\bas an? (?!company|startup|team|business|group)/i
+const ABOUT_THEM = /\b(we have|we've|we were|our (company|team|customers|journey|founders|history)|founded|established|ago|(years?|yrs?) old|over (the )?(last|past)|in (the )?(last|past|next)|for (over|more than|nearly) \d+|million|billion|vesting|cliff|leave|parental|warranty|every year|per year|a year|years? (in a row|running(?=\s*([.,;!)]|$))|to come)|no(t seen any)? innovation|degree program|[345][- ]year (degree|bachelor|course|program)|track record of .{0,20}growth|celebrat\w*|anniversary|bond|tenure|notice|under \d+ years of age|years of age|combined|for (lead|senior|staff|principal) (candidates|hires|level))\b/i
+// “5+ years in software, ideally with Kafka” asks for the five: there, “ideally” is about what follows.
+const IDEALLY = /\bideally\b[^,;]{0,40}$/i
+const EXTRA = /\b(preferred|nice[- ]to[- ]have|bonus|good[- ]to[- ]have|a plus|desirable|would be great)\b/i
 
 const number = (text: string) => WORDS[text.toLowerCase()] ?? Number(text)
 
@@ -32,12 +34,14 @@ export function experience(title: string, text: string, level: string | null = n
   const look = (sentence: string, sure: boolean, heading: string) => {
     for (const match of sentence.matchAll(YEARS)) {
       const around = sentence.slice(Math.max(0, match.index - 90), match.index + match[0].length + 90)
-      if (ABOUT_THEM.test(around) || (!sure && !ASKS.test(around) && !/experience|qualification|requirement/i.test(heading))) continue
+      // Some companies write the years on a line of their own: “3 to 6 years”.
+      const alone = match[0].trim().length >= sentence.replace(/[\s.:*]+$/, '').length && !ABOUT_THEM.test(heading)
+      if (ABOUT_THEM.test(around) || (!sure && !alone && !/\d\s*\+|at least|minimum/i.test(match[0] + sentence.slice(Math.max(0, match.index - 15), match.index)) && !ASKS.test(around) && !/experience|qualification|requirement/i.test(heading))) continue
       const a = number(match[1]!)
       const b = match[2] === undefined ? null : number(match[2])
       const [min, max] = b !== null && b < a ? [b, a] : [a, b]
       if (min > 25) continue
-      found.push({ min, max, quote: shorten(sentence, match.index, match[0].length), extra: EXTRA.test(sentence) || /preferred|nice|bonus|good to have/i.test(heading) })
+      found.push({ min, max, quote: shorten(sentence, match.index, match[0].length), extra: EXTRA.test(sentence) || IDEALLY.test(sentence.slice(0, match.index)) || /preferred|nice|bonus|good to have/i.test(heading) })
     }
   }
   look(title, true, '')

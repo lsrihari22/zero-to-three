@@ -57,6 +57,29 @@ test('years that are not about the applicant', () => {
   ]) assert.deepEqual(years(text), [null, null], text)
 })
 
+// Sentences from real postings that were misread when a sample was checked by hand.
+test('years on a line of their own, and after words it did not know', () => {
+  assert.deepEqual(years('Skills: C++, CAN\n3 to 6 years\nB.E/M.E'), [3, 6])
+  assert.deepEqual(years('B.E/M.E\n5-7 Years'), [5, 7])
+  assert.deepEqual(years('8 ~ 12 years'), [8, 12])
+  assert.deepEqual(years('10- - 13 Years'), [10, 13])
+  assert.deepEqual(years('3 to 6 yrs as an FDE, Solutions or Customer Engineer'), [3, 6])
+  assert.deepEqual(years('5+ years in ML systems, with 2+ years authoring production CUDA kernels'), [5, null])
+  assert.deepEqual(years('4+ years running production database infrastructure'), [4, null])
+  assert.deepEqual(years('[12+]/[8+] years of professional software development experience'), [8, null])
+  assert.deepEqual(years('For over 20 years, Acme has empowered teams to work\n3–5 years of experience in data engineering'), [3, 5])
+  assert.deepEqual(years('Celebrating 15 Years of Acme Research Labs – Industry-leading software\n5+ years of experience'), [5, null])
+  assert.deepEqual(years('Voted best place to work three years running.'), [null, null])
+  assert.deepEqual(years('A degree in a related field.5+ years of experience in MLOps with at least 2 years in DevOps'), [5, null])
+  assert.deepEqual(years('EXPERIENCE - 3 to 12 years, level set by experience\nFor lead candidates: 8 or more years, experience delivering software'), [3, 12])
+  assert.deepEqual(years('1.5 years of experience'), [1.5, null])
+})
+
+test('“ideally” is about the words after it', () => {
+  assert.deepEqual(years('Proven experience (at least 5 years) in software development, ideally in backend\nAt least 3 years of hands-on experience with Kubernetes'), [5, null])
+  assert.deepEqual(years('2+ years of experience with Java\nIdeally 5+ years of experience in a bank'), [2, null])
+})
+
 test('the title decides when it says something', () => {
   assert.deepEqual(years('5+ years of experience', 'Backend Developer (1-3 years)'), [1, 3])
   assert.equal(experience('Software Engineer Intern', 'Join us.').min, 0)

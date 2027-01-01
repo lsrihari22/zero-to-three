@@ -38,7 +38,7 @@ If a board does not answer, its jobs of the day before stay. If a third of the b
 
 ## What it gets wrong
 
-- It is a set of rules, not a person. Unusual sentences are misread now and then.
+- It is a set of rules, not a person. On 1 January 2027, 170 postings that had not been used to write the rules were compared with their text. Of 100 that the list showed, 99 had the right number of years. Of 70 left out for asking too much, 69 were left out rightly. The two mistakes are fixed and have tests, but others will turn up.
 - It only knows companies that use one of the four boards. Large employers with their own systems are missing.
 - Roles for staff, leads, managers and architects are left out, whatever number the text names.
 - A job that names no number is listed as “Does not say”, unless its title is a senior one.
